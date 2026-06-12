@@ -18,7 +18,7 @@ void main() async {
   String? token = await FirebaseMessaging.instance.getToken();
   dev.log("FCM TOKEN: $token", name: "FIREBASE_INFO");
 
-  gi
+
   runApp(
     DevicePreview(
       enabled: !kReleaseMode,
