@@ -4,10 +4,21 @@ import 'package:seguridad/resources/util.dart';
 import 'package:seguridad/resources/theme.dart';
 import 'package:device_preview/device_preview.dart';
 
+
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'dart:developer' as dev;
 import 'package:seguridad/screens/login.dart';
 import 'package:seguridad/screens/register.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp();
+
+  String? token = await FirebaseMessaging.instance.getToken();
+  dev.log("FCM TOKEN: $token", name: "FIREBASE_INFO");
+
+  gi
   runApp(
     DevicePreview(
       enabled: !kReleaseMode,
